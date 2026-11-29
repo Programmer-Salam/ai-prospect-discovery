@@ -1,0 +1,118 @@
+tests/test_llm_service.py::test_gemini_sends_schema_and_parses_answer PASSED
+tests/test_llm_service.py::test_gemini_falls_back_to_second_model PASSED
+tests/test_llm_service.py::test_gemini_blocked_answer_raises PASSED
+tests/test_llm_service.py::test_service_without_llm_raises PASSED
+tests/test_llm_service.py::test_anthropic_client_uses_structured_output_and_fallbacks PASSED
+tests/test_llm_service.py::test_anthropic_refusal_raises PASSED
+tests/test_normalizers.py::test_profile_urls_are_canonicalised[https://www.instagram.com/DCSoccerFan/-Instagram-https://www.instagram.com/dcsoccerfan/-dcsoccerfan] PASSED
+tests/test_normalizers.py::test_profile_urls_are_canonicalised[https://instagram.com/dcsoccerfan/reels/-Instagram-https://www.instagram.com/dcsoccerfan/-dcsoccerfan] PASSED
+tests/test_normalizers.py::test_profile_urls_are_canonicalised[https://twitter.com/JaneDoe/status/12345-X-https://x.com/janedoe-janedoe] PASSED
+tests/test_normalizers.py::test_profile_urls_are_canonicalised[https://mobile.x.com/janedoe?lang=en-X-https://x.com/janedoe-janedoe] PASSED
+tests/test_normalizers.py::test_profile_urls_are_canonicalised[https://www.threads.net/@jane.doe/post/abc-Threads-https://www.threads.com/@jane.doe-jane.doe] PASSED
+tests/test_normalizers.py::test_profile_urls_are_canonicalised[https://uk.linkedin.com/in/jane-doe-123-LinkedIn-https://www.linkedin.com/in/jane-doe-123-jane-doe-123] PASSED
+tests/test_normalizers.py::test_profile_urls_are_canonicalised[https://www.linkedin.com/company/acme-digital/about/-LinkedIn-https://www.linkedin.com/company/acme-digital-acme-digital] PASSED
+tests/test_normalizers.py::test_profile_urls_are_canonicalised[https://m.facebook.com/JoesDiner/-Facebook-https://www.facebook.com/joesdiner-joesdiner] PASSED
+tests/test_normalizers.py::test_profile_urls_are_canonicalised[https://www.facebook.com/profile.php?id=100012345-Facebook-https://www.facebook.com/profile.php?id=100012345-100012345] PASSED
+tests/test_normalizers.py::test_profile_urls_are_canonicalised[https://www.youtube.com/@DCUnitedFans/videos-YouTube-https://www.youtube.com/@dcunitedfans-dcunitedfans] PASSED
+tests/test_normalizers.py::test_profile_urls_are_canonicalised[https://www.youtube.com/channel/UC1234567890abcdefghijkl-YouTube-https://www.youtube.com/channel/UC1234567890abcdefghijkl-UC1234567890abcdefghijkl] PASSED
+tests/test_normalizers.py::test_non_profile_social_urls_are_rejected[https://www.instagram.com/p/Cxyz123/] PASSED
+tests/test_normalizers.py::test_non_profile_social_urls_are_rejected[https://www.instagram.com/explore/tags/football/] PASSED
+tests/test_normalizers.py::test_non_profile_social_urls_are_rejected[https://x.com/hashtag/football] PASSED
+tests/test_normalizers.py::test_non_profile_social_urls_are_rejected[https://x.com/search?q=football] PASSED
+tests/test_normalizers.py::test_non_profile_social_urls_are_rejected[https://www.facebook.com/groups/dcfootball/] PASSED
+tests/test_normalizers.py::test_non_profile_social_urls_are_rejected[https://www.facebook.com/events/123/] PASSED
+tests/test_normalizers.py::test_non_profile_social_urls_are_rejected[https://www.linkedin.com/posts/jane_football-activity-1] PASSED
+tests/test_normalizers.py::test_non_profile_social_urls_are_rejected[https://www.linkedin.com/pulse/some-article] PASSED
+tests/test_normalizers.py::test_non_profile_social_urls_are_rejected[https://www.youtube.com/watch?v=abc] PASSED
+tests/test_normalizers.py::test_non_profile_social_urls_are_rejected[https://www.threads.com/search?q=football] PASSED
+tests/test_normalizers.py::test_non_profile_social_urls_are_rejected[ftp://instagram.com/jane] PASSED
+tests/test_normalizers.py::test_website_parsing PASSED
+tests/test_normalizers.py::test_website_identity_groups_pages_of_same_site PASSED
+tests/test_normalizers.py::test_name_from_title[Jane Doe (@janedoe) \u2022 Instagram photos and videos-Jane Doe] PASSED
+tests/test_normalizers.py::test_name_from_title[Jane Doe (@janedoe) / X-Jane Doe] PASSED
+tests/test_normalizers.py::test_name_from_title[Jane Doe - Marketing Director - Acme | LinkedIn-Jane Doe] PASSED
+tests/test_normalizers.py::test_name_from_title[Joe's Diner | Facebook-Joe's Diner] PASSED
+tests/test_normalizers.py::test_name_from_title[DC United Fans - YouTube-DC United Fans] PASSED
+tests/test_normalizers.py::test_name_from_title[\u26bd Jane Doe \u26bd-Jane Doe] PASSED
+tests/test_normalizers.py::test_name_from_title[-None] PASSED
+tests/test_normalizers.py::test_name_from_title[| - |-None] PASSED
+tests/test_normalizers.py::test_name_similarity PASSED
+tests/test_normalizers.py::test_contains_term_uses_word_boundaries PASSED
+tests/test_platforms.py::test_serper_request_and_caching PASSED
+tests/test_platforms.py::test_serper_errors_become_search_errors[401-API key] PASSED
+tests/test_platforms.py::test_serper_errors_become_search_errors[429-rate limit] PASSED
+tests/test_platforms.py::test_serper_errors_become_search_errors[500-HTTP 500] PASSED
+tests/test_platforms.py::test_platform_queries_use_site_filters_keywords_and_location PASSED
+tests/test_platforms.py::test_all_nine_platforms_are_registered_and_report_missing_keys PASSED
+tests/test_platforms.py::test_youtube_official_api_returns_canonical_channels PASSED
+tests/test_platforms.py::test_youtube_quota_error_is_reported PASSED
+tests/test_platforms.py::test_serpapi_provider_is_used_when_only_its_key_is_set PASSED
+tests/test_platforms.py::test_serpapi_error_payload_and_empty_results PASSED
+tests/test_profile_extractor.py::test_candidates_are_deduplicated_and_non_profiles_dropped PASSED
+tests/test_profile_extractor.py::test_page_details_extract_published_contacts_and_own_profiles PASSED
+tests/test_profile_extractor.py::test_directory_pages_do_not_attach_other_peoples_profiles PASSED
+tests/test_profile_extractor.py::test_fetcher_refuses_private_addresses PASSED
+tests/test_profile_extractor.py::test_fetcher_respects_robots_and_revalidates_redirects PASSED
+tests/test_profile_extractor.py::test_fetcher_ignores_non_html PASSED
+tests/test_prospect_discovery.py::test_pipeline_consolidates_profiles_and_isolates_platform_failures PASSED
+tests/test_prospect_discovery.py::test_repeated_query_is_served_from_cache PASSED
+tests/test_prospect_discovery.py::test_no_working_platform_raises_unavailable PASSED
+tests/test_prospect_discovery.py::test_output_never_contains_duplicates_or_empty_names PASSED
+tests/test_prospect_discovery.py::test_endpoint_returns_structured_prospects PASSED
+tests/test_prospect_discovery.py::test_invalid_input_returns_422[payload0-Field required] PASSED
+tests/test_prospect_discovery.py::test_invalid_input_returns_422[payload1-at least 3] PASSED
+tests/test_prospect_discovery.py::test_invalid_input_returns_422[payload2-at most 300] PASSED
+tests/test_prospect_discovery.py::test_invalid_input_returns_422[payload3-not be a URL] PASSED
+tests/test_prospect_discovery.py::test_invalid_input_returns_422[payload4-must contain words] PASSED
+tests/test_prospect_discovery.py::test_invalid_input_returns_422[payload5-valid string] PASSED
+tests/test_prospect_discovery.py::test_non_prospect_query_returns_422 PASSED
+tests/test_prospect_discovery.py::test_unavailable_sources_return_503 PASSED
+tests/test_prospect_discovery.py::test_unexpected_errors_do_not_leak_details PASSED
+tests/test_prospect_discovery.py::test_rate_limit_returns_429_with_retry_after PASSED
+tests/test_prospect_discovery.py::test_health_and_root PASSED
+tests/test_query_service.py::test_llm_understanding_is_validated_and_normalised PASSED
+tests/test_query_service.py::test_understanding_is_cached PASSED
+tests/test_query_service.py::test_non_prospect_query_is_rejected PASSED
+tests/test_query_service.py::test_llm_failure_falls_back_to_rules PASSED
+tests/test_query_service.py::test_invalid_llm_json_is_retried_once_then_falls_back PASSED
+tests/test_query_service.py::test_rule_based_parser_handles_assessment_test_queries[Football lovers in Washington DC in USA-Football-Washington DC-USA-US-individual] PASSED
+tests/test_query_service.py::test_rule_based_parser_handles_assessment_test_queries[Digital marketing agency owners in New York USA-Digital marketing agency-New York-USA-US-any] PASSED
+tests/test_query_service.py::test_rule_based_parser_handles_assessment_test_queries[Startup founders in London UK-Startup-London-UK-GB-any] PASSED
+tests/test_query_service.py::test_rule_based_parser_handles_assessment_test_queries[Cricket lovers in Ahmedabad India-Cricket-Ahmedabad-India-IN-individual] PASSED
+tests/test_query_service.py::test_rule_based_parser_handles_assessment_test_queries[Restaurant owners in Dubai UAE-Restaurant-Dubai-UAE-AE-any] PASSED
+tests/test_relevance_and_dedup.py::test_grounded_llm_verdict_is_accepted PASSED
+tests/test_relevance_and_dedup.py::test_hallucinated_name_location_and_evidence_are_discarded PASSED
+tests/test_relevance_and_dedup.py::test_interest_claim_without_textual_support_is_rejected PASSED
+tests/test_relevance_and_dedup.py::test_non_profiles_and_contradicted_locations_are_dropped PASSED
+tests/test_relevance_and_dedup.py::test_rule_based_fallback_when_llm_fails PASSED
+tests/test_relevance_and_dedup.py::test_candidates_are_sent_in_batches PASSED
+tests/test_relevance_and_dedup.py::test_profiles_linked_by_the_owner_are_merged PASSED
+tests/test_relevance_and_dedup.py::test_shared_email_merges_profiles PASSED
+tests/test_relevance_and_dedup.py::test_same_handle_and_similar_name_merges PASSED
+tests/test_relevance_and_dedup.py::test_same_handle_but_different_names_is_not_merged PASSED
+tests/test_relevance_and_dedup.py::test_same_name_alone_never_merges_different_people PASSED
+tests/test_relevance_and_dedup.py::test_irrelevant_candidates_are_excluded PASSED
+tests/test_relevance_and_dedup.py::test_llm_cannot_reject_a_validated_social_profile_url PASSED
+tests/test_validators.py::test_extracts_and_normalises_valid_emails PASSED
+tests/test_validators.py::test_rejects_placeholder_platform_and_invalid_emails[jane@example.com] PASSED
+tests/test_validators.py::test_rejects_placeholder_platform_and_invalid_emails[noreply@acme.com] PASSED
+tests/test_validators.py::test_rejects_placeholder_platform_and_invalid_emails[security@facebook.com] PASSED
+tests/test_validators.py::test_rejects_placeholder_platform_and_invalid_emails[not-an-email] PASSED
+tests/test_validators.py::test_rejects_placeholder_platform_and_invalid_emails[a@b] PASSED
+tests/test_validators.py::test_rejects_placeholder_platform_and_invalid_emails[x@y.png] PASSED
+tests/test_validators.py::test_mailto_prefix_and_query_are_stripped PASSED
+tests/test_validators.py::test_phone_numbers_are_validated_and_formatted PASSED
+tests/test_validators.py::test_extract_phones_ignores_non_phone_digits PASSED
+tests/test_validators.py::test_whatsapp_links_are_extracted_not_invented PASSED
+tests/test_validators.py::test_whatsapp_link_with_invalid_number_is_rejected PASSED
+tests/test_validators.py::test_ssrf_guard_blocks_internal_targets[http://127.0.0.1/admin] PASSED
+tests/test_validators.py::test_ssrf_guard_blocks_internal_targets[http://169.254.169.254/latest/meta-data/] PASSED
+tests/test_validators.py::test_ssrf_guard_blocks_internal_targets[http://10.0.0.5/] PASSED
+tests/test_validators.py::test_ssrf_guard_blocks_internal_targets[http://[::1]/] PASSED
+tests/test_validators.py::test_ssrf_guard_blocks_internal_targets[http://192.168.1.1/] PASSED
+tests/test_validators.py::test_ssrf_guard_blocks_internal_targets[http://example.com:8080/] PASSED
+tests/test_validators.py::test_ssrf_guard_blocks_internal_targets[file:///etc/passwd] PASSED
+tests/test_validators.py::test_ssrf_guard_blocks_internal_targets[http://user:pass@example.com/] PASSED
+tests/test_validators.py::test_ssrf_guard_allows_public_ip_literal PASSED
+tests/test_validators.py::test_ssrf_guard_blocks_hostnames_resolving_to_private_ips PASSED
+============================ 117 passed in 48.70s =============================

@@ -1,0 +1,147 @@
+{
+  "success": true,
+  "query": "Football lovers in Washington DC in USA",
+  "total_prospects": 2,
+  "prospects": [
+    {
+      "name": "DC Soccer Moms",
+      "location": "Washington DC",
+      "social_link": [
+        {
+          "platform": "Instagram",
+          "link": "https://www.instagram.com/dcsoccermoms/"
+        },
+        {
+          "platform": "X",
+          "link": "https://x.com/dcsoccermoms"
+        },
+        {
+          "platform": "Email",
+          "link": "mailto:hello@dcsoccermoms.com"
+        }
+      ],
+      "relevance": {
+        "score": 1.0,
+        "status": "confirmed",
+        "interest_match": true,
+        "location_match": true,
+        "evidence": [
+          "Soccer-obsessed moms in Washington DC",
+          "Washington DC soccer fans community."
+        ]
+      },
+      "sources": [
+        "https://www.instagram.com/dcsoccermoms/",
+        "https://x.com/dcsoccermoms/status/123"
+      ]
+    },
+    {
+      "name": "Marcus Lee",
+      "location": "Washington, District of Columbia",
+      "social_link": [
+        {
+          "platform": "LinkedIn",
+          "link": "https://www.linkedin.com/in/marcus-lee-dc"
+        }
+      ],
+      "relevance": {
+        "score": 0.95,
+        "status": "confirmed",
+        "interest_match": true,
+        "location_match": true,
+        "evidence": [
+          "Youth soccer coach and lifelong football fan."
+        ]
+      },
+      "sources": [
+        "https://www.linkedin.com/in/marcus-lee-dc"
+      ]
+    }
+  ],
+  "understanding": {
+    "interest": "Football",
+    "audience": "Football lovers",
+    "location": {
+      "city": "Washington DC",
+      "state": "District of Columbia",
+      "country": "USA",
+      "country_code": "US"
+    },
+    "target_type": "individual",
+    "keywords": [
+      "football",
+      "soccer",
+      "football fan",
+      "NFL"
+    ],
+    "source": "llm"
+  },
+  "platforms": [
+    {
+      "platform": "Google",
+      "status": "ok",
+      "results": 0,
+      "error": null
+    },
+    {
+      "platform": "LinkedIn",
+      "status": "ok",
+      "results": 2,
+      "error": null
+    },
+    {
+      "platform": "X",
+      "status": "ok",
+      "results": 2,
+      "error": null
+    },
+    {
+      "platform": "YouTube",
+      "status": "ok",
+      "results": 0,
+      "error": null
+    },
+    {
+      "platform": "Instagram",
+      "status": "ok",
+      "results": 2,
+      "error": null
+    },
+    {
+      "platform": "WhatsApp",
+      "status": "ok",
+      "results": 0,
+      "error": null
+    },
+    {
+      "platform": "Facebook",
+      "status": "ok",
+      "results": 0,
+      "error": null
+    },
+    {
+      "platform": "Email",
+      "status": "ok",
+      "results": 0,
+      "error": null
+    },
+    {
+      "platform": "Threads",
+      "status": "ok",
+      "results": 0,
+      "error": null
+    }
+  ],
+  "meta": {
+    "duration_ms": 11187,
+    "cached": false,
+    "candidates_found": 4,
+    "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "calls": 2,
+      "input_tokens": 1119,
+      "output_tokens": 445
+    }
+  }
+}

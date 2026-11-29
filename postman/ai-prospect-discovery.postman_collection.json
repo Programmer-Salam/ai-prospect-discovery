@@ -1,0 +1,678 @@
+{
+  "info": {
+    "name": "AI Prospect Discovery API",
+    "description": "Requests for POST /prospect-discovery.\n\nSet the `baseUrl` collection variable to `http://localhost:4000` (local) or your deployed URL. Every request has automatic checks under its Tests/Scripts tab; use **Run collection** to run them all.\n\nNote: each discovery request uses search and LLM credits. Repeated identical queries are served from the cache.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000"
+    }
+  ],
+  "item": [
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "Service info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": []
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Status ok\", () => pm.expect(pm.response.json().status).to.equal(\"ok\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Practical test queries",
+      "item": [
+        {
+          "name": "1. Football lovers in Washington DC in USA",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/prospect-discovery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prospect-discovery"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Football lovers in Washington DC in USA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success is true\", () => pm.expect(json.success).to.equal(true));",
+                  "pm.test(\"total_prospects matches prospects length\", () => pm.expect(json.total_prospects).to.equal(json.prospects.length));",
+                  "pm.test(\"Every prospect has a name and a social_link array\", () => {",
+                  "    json.prospects.forEach(p => {",
+                  "        pm.expect(p.name).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(p.social_link).to.be.an(\"array\");",
+                  "        p.social_link.forEach(l => pm.expect(l).to.have.all.keys(\"platform\", \"link\"));",
+                  "    });",
+                  "});",
+                  "pm.test(\"No duplicate prospects\", () => {",
+                  "    const keys = json.prospects.map(p => p.social_link.map(l => l.link).sort().join(\"|\"));",
+                  "    pm.expect(new Set(keys).size).to.equal(keys.length);",
+                  "});",
+                  "console.log(`${json.total_prospects} prospects, ${json.meta.duration_ms} ms, cached=${json.meta.cached}`);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Digital marketing agency owners in New York USA",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/prospect-discovery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prospect-discovery"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Digital marketing agency owners in New York USA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success is true\", () => pm.expect(json.success).to.equal(true));",
+                  "pm.test(\"total_prospects matches prospects length\", () => pm.expect(json.total_prospects).to.equal(json.prospects.length));",
+                  "pm.test(\"Every prospect has a name and a social_link array\", () => {",
+                  "    json.prospects.forEach(p => {",
+                  "        pm.expect(p.name).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(p.social_link).to.be.an(\"array\");",
+                  "        p.social_link.forEach(l => pm.expect(l).to.have.all.keys(\"platform\", \"link\"));",
+                  "    });",
+                  "});",
+                  "pm.test(\"No duplicate prospects\", () => {",
+                  "    const keys = json.prospects.map(p => p.social_link.map(l => l.link).sort().join(\"|\"));",
+                  "    pm.expect(new Set(keys).size).to.equal(keys.length);",
+                  "});",
+                  "console.log(`${json.total_prospects} prospects, ${json.meta.duration_ms} ms, cached=${json.meta.cached}`);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Startup founders in London UK",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/prospect-discovery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prospect-discovery"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Startup founders in London UK\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success is true\", () => pm.expect(json.success).to.equal(true));",
+                  "pm.test(\"total_prospects matches prospects length\", () => pm.expect(json.total_prospects).to.equal(json.prospects.length));",
+                  "pm.test(\"Every prospect has a name and a social_link array\", () => {",
+                  "    json.prospects.forEach(p => {",
+                  "        pm.expect(p.name).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(p.social_link).to.be.an(\"array\");",
+                  "        p.social_link.forEach(l => pm.expect(l).to.have.all.keys(\"platform\", \"link\"));",
+                  "    });",
+                  "});",
+                  "pm.test(\"No duplicate prospects\", () => {",
+                  "    const keys = json.prospects.map(p => p.social_link.map(l => l.link).sort().join(\"|\"));",
+                  "    pm.expect(new Set(keys).size).to.equal(keys.length);",
+                  "});",
+                  "console.log(`${json.total_prospects} prospects, ${json.meta.duration_ms} ms, cached=${json.meta.cached}`);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Cricket lovers in Ahmedabad India",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/prospect-discovery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prospect-discovery"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Cricket lovers in Ahmedabad India\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success is true\", () => pm.expect(json.success).to.equal(true));",
+                  "pm.test(\"total_prospects matches prospects length\", () => pm.expect(json.total_prospects).to.equal(json.prospects.length));",
+                  "pm.test(\"Every prospect has a name and a social_link array\", () => {",
+                  "    json.prospects.forEach(p => {",
+                  "        pm.expect(p.name).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(p.social_link).to.be.an(\"array\");",
+                  "        p.social_link.forEach(l => pm.expect(l).to.have.all.keys(\"platform\", \"link\"));",
+                  "    });",
+                  "});",
+                  "pm.test(\"No duplicate prospects\", () => {",
+                  "    const keys = json.prospects.map(p => p.social_link.map(l => l.link).sort().join(\"|\"));",
+                  "    pm.expect(new Set(keys).size).to.equal(keys.length);",
+                  "});",
+                  "console.log(`${json.total_prospects} prospects, ${json.meta.duration_ms} ms, cached=${json.meta.cached}`);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. Restaurant owners in Dubai UAE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/prospect-discovery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prospect-discovery"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Restaurant owners in Dubai UAE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success is true\", () => pm.expect(json.success).to.equal(true));",
+                  "pm.test(\"total_prospects matches prospects length\", () => pm.expect(json.total_prospects).to.equal(json.prospects.length));",
+                  "pm.test(\"Every prospect has a name and a social_link array\", () => {",
+                  "    json.prospects.forEach(p => {",
+                  "        pm.expect(p.name).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(p.social_link).to.be.an(\"array\");",
+                  "        p.social_link.forEach(l => pm.expect(l).to.have.all.keys(\"platform\", \"link\"));",
+                  "    });",
+                  "});",
+                  "pm.test(\"No duplicate prospects\", () => {",
+                  "    const keys = json.prospects.map(p => p.social_link.map(l => l.link).sort().join(\"|\"));",
+                  "    pm.expect(new Set(keys).size).to.equal(keys.length);",
+                  "});",
+                  "console.log(`${json.total_prospects} prospects, ${json.meta.duration_ms} ms, cached=${json.meta.cached}`);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Validation and errors",
+      "item": [
+        {
+          "name": "Missing query",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/prospect-discovery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prospect-discovery"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 422\", () => pm.response.to.have.status(422));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success is false\", () => pm.expect(json.success).to.equal(false));",
+                  "pm.test(\"Error code is validation_error\", () => pm.expect(json.error.code).to.equal(\"validation_error\"));",
+                  "pm.test(\"Message mentions 'Field required'\", () => pm.expect(JSON.stringify(json.error)).to.include(\"Field required\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Query too short",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/prospect-discovery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prospect-discovery"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"ab\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 422\", () => pm.response.to.have.status(422));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success is false\", () => pm.expect(json.success).to.equal(false));",
+                  "pm.test(\"Error code is validation_error\", () => pm.expect(json.error.code).to.equal(\"validation_error\"));",
+                  "pm.test(\"Message mentions 'at least 3'\", () => pm.expect(JSON.stringify(json.error)).to.include(\"at least 3\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Query too long",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/prospect-discovery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prospect-discovery"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"football football football football football football football football football football football football football football football football football football football football football football football football football football football football football football football football football football football football football football football football \"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 422\", () => pm.response.to.have.status(422));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success is false\", () => pm.expect(json.success).to.equal(false));",
+                  "pm.test(\"Error code is validation_error\", () => pm.expect(json.error.code).to.equal(\"validation_error\"));",
+                  "pm.test(\"Message mentions 'at most 300'\", () => pm.expect(JSON.stringify(json.error)).to.include(\"at most 300\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "URL instead of a query",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/prospect-discovery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prospect-discovery"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"https://example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 422\", () => pm.response.to.have.status(422));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success is false\", () => pm.expect(json.success).to.equal(false));",
+                  "pm.test(\"Error code is validation_error\", () => pm.expect(json.error.code).to.equal(\"validation_error\"));",
+                  "pm.test(\"Message mentions 'not be a URL'\", () => pm.expect(JSON.stringify(json.error)).to.include(\"not be a URL\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "No words",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/prospect-discovery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prospect-discovery"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"12345 !!!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 422\", () => pm.response.to.have.status(422));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success is false\", () => pm.expect(json.success).to.equal(false));",
+                  "pm.test(\"Error code is validation_error\", () => pm.expect(json.error.code).to.equal(\"validation_error\"));",
+                  "pm.test(\"Message mentions 'must contain words'\", () => pm.expect(JSON.stringify(json.error)).to.include(\"must contain words\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Wrong type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/prospect-discovery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prospect-discovery"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": 42\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 422\", () => pm.response.to.have.status(422));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success is false\", () => pm.expect(json.success).to.equal(false));",
+                  "pm.test(\"Error code is validation_error\", () => pm.expect(json.error.code).to.equal(\"validation_error\"));",
+                  "pm.test(\"Message mentions 'valid string'\", () => pm.expect(JSON.stringify(json.error)).to.include(\"valid string\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Not a prospect search (needs LLM)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/prospect-discovery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prospect-discovery"
+              ]
+            },
+            "description": "The LLM recognises that this is not a request to find people or businesses.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"What is the capital of France?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 422\", () => pm.response.to.have.status(422));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success is false\", () => pm.expect(json.success).to.equal(false));",
+                  "pm.test(\"Error code is invalid_query\", () => pm.expect(json.error.code).to.equal(\"invalid_query\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
